@@ -5,7 +5,7 @@ Das Ziel dieses Projekts war der mehrstufige Schutz und die Kostenoptimierung ei
 
 ## ⚙️ Umgebung
 * **Cloud-Plattform:** Microsoft Azure
-* **Ressourcen:** Storage Account (Standard, East US, RA-GRS), Azure File Share, Blob Container.
+* **Ressourcen:** Storage Account (Standard, East US – Test-Lab; aus DSGVO-Sicht wäre in Deutschland z. B. Germany West Central sinnvoll, RA-GRS), Azure File Share, Blob Container.
 * **Netzwerk:** Virtual Network (vnet1) mit Service Endpoints.
 
 ## 🛠️ Schritte der Umsetzung
@@ -25,7 +25,7 @@ Für sensible Daten habe ich einen privaten Blob-Container erstellt und eine zei
 ![RBAC Roles](images/04-rbac-roles.png)
 
 **3. Sicherer temporärer, externer Zugriff (SAS):**
-Um eine Datei sicher mit externen Personen zu teilen, habe ich eine Shared Access Signature (SAS-URL) generiert. Diese URL war zeitlich streng begrenzt (Start/Expiry time), bot nur Leserechte und verlangte zwingend das sichere HTTPS-Protokoll. Der Zugriff über diesen Link funktionierte im Browser problemlos, während ein direkter, anonymer Zugriff blockiert wurde.
+Um eine Datei sicher mit externen Personen zu teilen, habe ich eine Shared Access Signature (SAS-URL) generiert. Diese URL war zeitlich streng begrenzt (Start/Expiry time), bot nur Leserechte und verlangte zwingend das sichere HTTPS-Protokoll. Der Zugriff über diesen Link funktionierte im Browser problemlos (getestet vor Aktivierung der Netzwerk-Isolation), während ein direkter, anonymer Zugriff blockiert wurde.
 
 ![SAS Token Generierung](images/05-sas-token.png)
 
@@ -43,5 +43,5 @@ Praxistests haben bestätigt, dass das Speicherkonto sicher ist. Beim Versuch, v
 
 ![Fehler 403](images/09-error-403.png)
 
-## 🤖 Automatisierung (IaC mit Azure CLI)
+## 🤖 Automatisierung (Azure CLI)
 In der Praxis werden solche Ressourcen oft per Code bereitgestellt. Ein einfaches Beispiel, um ein Speicherkonto sicher über die Kommandozeile zu erstellen, liegt im Ordner `scripts/` als `Create-Storage.azcli` bereit.
